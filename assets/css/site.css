@@ -250,6 +250,53 @@ p{margin:0;text-wrap:pretty}
 .split .note{margin-top:20px;font-size:15px;font-weight:500;color:var(--sec)}
 @media (max-width:860px){.split{grid-template-columns:1fr}.split-img img{aspect-ratio:4/3}.split-img.pair img{aspect-ratio:3/4}}
 @media (max-width:700px){.steps strong{font-size:17px}.steps li{grid-template-columns:36px minmax(0,1fr);padding:16px 0}}
+/* service titles open the service pages */
+.services{grid-template-columns:repeat(4,minmax(0,1fr))}
+.services.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.services article{position:relative}
+.services h3 a{color:inherit;text-decoration:none}
+.services h3 a::after{content:"";position:absolute;inset:-12px}
+.services h3 a:focus-visible{outline:none}
+.services h3 a:focus-visible::after{outline:2px solid var(--blue);outline-offset:2px}
+.services .arw{display:inline-block;width:17px;height:13px;margin-left:10px;vertical-align:0;color:var(--blue);transition:transform .2s}
+.services article:hover h3 a{color:var(--blue)}
+.services article:hover .arw{transform:translateX(4px)}
+@media (max-width:1100px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.services.three{grid-template-columns:1fr}}
+@media (max-width:600px){.services{grid-template-columns:1fr}}
+/* service pages */
+.svc-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 80px;align-items:center}
+.svc-art svg{display:block;width:100%;max-width:400px;height:auto;margin-left:auto}
+@media (max-width:860px){.svc-grid{grid-template-columns:1fr}.svc-art svg{max-width:260px;margin:0}}
+.stats-note{margin-top:24px;font-size:13px;color:var(--sec)}
+.scope{list-style:none;margin:56px 0 0;padding:0;counter-reset:sc;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.scope li{border-top:1.5px solid var(--ink);padding-top:18px}
+.scope li::before{counter-increment:sc;content:counter(sc,decimal-leading-zero);display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--blue)}
+.scope h3{margin:12px 0 0;font-size:21px;font-weight:500;font-stretch:106%;line-height:1.25}
+.scope p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--sec)}
+@media (max-width:1100px){.scope{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.scope{grid-template-columns:1fr}}
+.prose p{font-size:18px;line-height:1.65}
+.prose p+p{margin-top:16px}
+/* two catalogues side by side */
+.catalogs{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.catalog.a4 img{aspect-ratio:1200/849}
+/* Maltepe map */
+.map{margin-top:40px;aspect-ratio:16/7;min-height:340px;background:var(--line);border:1px solid var(--rule)}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.map-actions{margin-top:24px;align-items:center}
+@media (max-width:700px){.map{aspect-ratio:4/3;min-height:0}}
+[id]{scroll-margin-top:calc(var(--header) + 16px)}
+/* contact page */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;align-items:start}
+.promo{background:var(--paper);border:1px solid var(--rule)}
+.promo-img{display:block}
+.promo-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.promo .body{padding:28px 28px 32px}
+.promo h2{margin:14px 0 0;font-size:26px;font-weight:400;font-stretch:108%;line-height:1.2}
+.promo p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--sec)}
+.promo .actions{margin-top:24px;align-items:center}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 /* footer */
 .site-footer{background:var(--ink);color:var(--white)}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:40px 32px;padding-top:64px}
