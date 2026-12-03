@@ -18,3 +18,34 @@
   var m=location.search.match(/[?&]kategori=([a-z]+)/);
   if(m&&fb.some(function(b){return b.getAttribute('data-filter')===m[1];}))apply(m[1]);
 })();
+(function(){
+  var root=document.querySelector('.showcase');if(!root)return;
+  var track=root.querySelector('.showcase-track');
+  var slides=[].slice.call(root.querySelectorAll('.slide'));
+  var tabs=[].slice.call(root.querySelectorAll('.showcase-tab'));
+  var count=root.querySelector('.showcase-count');
+  var n=slides.length,i=0,timer=null,hold=false;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function two(x){return (x<10?'0':'')+x;}
+  function go(k){
+    i=(k+n)%n;
+    track.style.transform='translateX('+(-100*i)+'%)';
+    slides.forEach(function(s,j){var on=j===i;s.classList.toggle('is-active',on);if(on){s.removeAttribute('aria-hidden');s.removeAttribute('inert');}else{s.setAttribute('aria-hidden','true');s.setAttribute('inert','');}});
+    tabs.forEach(function(t,j){t.setAttribute('aria-current',String(j===i));});
+    if(count)count.textContent=two(i+1)+' / '+two(n);
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(still||n<2)return;timer=setInterval(function(){if(!hold&&!document.hidden)go(i+1);},6000);}
+  tabs.forEach(function(t,j){t.addEventListener('click',function(){go(j);start();});});
+  var prev=root.querySelector('[data-dir="prev"]'),next=root.querySelector('[data-dir="next"]');
+  if(prev)prev.addEventListener('click',function(){go(i-1);start();});
+  if(next)next.addEventListener('click',function(){go(i+1);start();});
+  root.addEventListener('mouseenter',function(){hold=true;});
+  root.addEventListener('mouseleave',function(){hold=false;});
+  root.addEventListener('focusin',function(){hold=true;});
+  root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget))hold=false;});
+  var x0=null,y0=null;
+  track.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  track.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);start();}x0=null;},{passive:true});
+  go(0);start();
+})();
