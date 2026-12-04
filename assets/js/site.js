@@ -49,3 +49,29 @@
   track.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);start();}x0=null;},{passive:true});
   go(0);start();
 })();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a[data-lb]'));
+  if(!links.length||typeof HTMLDialogElement==='undefined')return;
+  var L='<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M7 1L1 7L7 13M1 7H17" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>';
+  var R='<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M11 1L17 7L11 13M17 7H1" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>';
+  var X='<svg viewBox="0 0 14 14" aria-hidden="true" style="width:14px;height:14px"><path d="M1 1L13 13M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>';
+  var dlg=document.createElement('dialog');dlg.className='lightbox';dlg.setAttribute('aria-label','Fotoğraf');
+  dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><p class="lb-count" aria-live="polite"></p>'+
+    '<button type="button" class="lb-close" aria-label="Kapat">'+X+'</button>'+
+    '<button type="button" class="lb-prev" aria-label="Önceki fotoğraf">'+L+'</button>'+
+    '<button type="button" class="lb-next" aria-label="Sonraki fotoğraf">'+R+'</button>';
+  document.body.appendChild(dlg);
+  var img=dlg.querySelector('img'),cap=dlg.querySelector('figcaption'),cnt=dlg.querySelector('.lb-count'),i=0,one=links.length<2;
+  if(one){dlg.querySelector('.lb-prev').hidden=true;dlg.querySelector('.lb-next').hidden=true;}
+  function show(k){i=(k+links.length)%links.length;var a=links[i],t=a.querySelector('img');img.src=a.getAttribute('href');img.alt=t?t.alt:'';cap.textContent=t?t.alt:'';cnt.textContent=one?'':(i+1)+' / '+links.length;}
+  links.forEach(function(a,k){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(k);dlg.showModal();});});
+  dlg.querySelector('.lb-close').addEventListener('click',function(){dlg.close();});
+  dlg.querySelector('.lb-prev').addEventListener('click',function(){show(i-1);});
+  dlg.querySelector('.lb-next').addEventListener('click',function(){show(i+1);});
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.tagName==='FIGURE')dlg.close();});
+  dlg.addEventListener('keydown',function(e){if(one)return;if(e.key==='ArrowLeft'){e.preventDefault();show(i-1);}else if(e.key==='ArrowRight'){e.preventDefault();show(i+1);}});
+  var x0=null,y0=null;
+  dlg.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  dlg.addEventListener('touchend',function(e){if(x0===null||one)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1);x0=null;},{passive:true});
+  dlg.addEventListener('close',function(){img.removeAttribute('src');var a=links[i];if(a)a.focus();});
+})();
